@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Google AI 封号风波，聊聊 Gemini 和 Antigravity 的使用风险 | CNMAI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://clawdo.com/2026/12/google-ai-account-ban-risks/">
+  
+  <meta name="keywords" content="GeminiAntigravityGoogle AIGoogle 封号" />
+  
+  
+  
+  
+  <meta name="description" content="解读 Google 12 月 1 日更新的 Antigravity 服务条款，分析 Gemini 和 Antigravity 的账号封禁风险、第三方编程工具使用限制及会员额度合规要求。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google AI 封号风波，聊聊 Gemini 和 Antigravity 的使用风险">
+<meta property="og:url" content="https://clawdo.com/2026/12/google-ai-account-ban-risks/">
+<meta property="og:site_name" content="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI">
+<meta property="og:description" content="解读 Google 12 月 1 日更新的 Antigravity 服务条款，分析 Gemini 和 Antigravity 的账号封禁风险、第三方编程工具使用限制及会员额度合规要求。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picx.zhimg.com/70/v2-4c3771f74cef9a6fb61bc3230a964e07_1440w.image?source=172ae18b&biz_tag=Post">
+<meta property="og:image" content="https://pica.zhimg.com/80/v2-e7b6bca718db22c398246a8cd6395452_720w.webp">
+<meta property="og:image" content="https://picx.zhimg.com/80/v2-c068126d2fbf9ca26b50e829ed67e5d5_720w.webp">
+<meta property="og:image" content="https://pic4.zhimg.com/80/v2-056c6d9ddb543d08f09ea82067cd2825_720w.webp">
+<meta property="og:image" content="https://picx.zhimg.com/80/v2-e0233710ae1aa071cdce17cdb9061cb5_720w.webp">
+<meta property="og:image" content="https://picx.zhimg.com/80/v2-9aa6915683231922b853ab415c34aa05_720w.webp">
+<meta property="og:image" content="https://picx.zhimg.com/80/v2-36bb0f8d4499e9468d387bc754d9b11d_720w.webp">
+<meta property="og:image" content="https://pic4.zhimg.com/80/v2-dd54fc187b3cd3ee0d73fd21d8fea687_720w.webp">
+<meta property="article:published_time" content="2026-12-02T03:09:29.000Z">
+<meta property="article:modified_time" content="2026-12-02T03:17:59.635Z">
+<meta property="article:author" content="dadaming">
+<meta property="article:tag" content="Antigravity">
+<meta property="article:tag" content="Gemini">
+<meta property="article:tag" content="Google AI">
+<meta property="article:tag" content="Google 封号">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://picx.zhimg.com/70/v2-4c3771f74cef9a6fb61bc3230a964e07_1440w.image?source=172ae18b&biz_tag=Post">
+  
+    <link rel="alternate" href="/atom.xml" title="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI" type="application/atom+xml">
+  
+  <link rel="icon" href="/favicon.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+
+  
+<script src="/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.css" >
+  <link rel="stylesheet" href="/css/fashion.css" >
+  <link rel="stylesheet" href="/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+  <body>
+
+
+  
+
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/" title="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI" rel="home"> ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI </a>
+            
+          </h1>
+          
+          
+            <div class="site-description">分享 ChatGPT、Claude、Grok、Gemini、Codex 和 OpenClaw 等 AI 工具的注册、订阅升级、功能使用、效率技巧与常见问题解决教程。</div>
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/archives/"> <a class="" href="/archives/">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/categories/"> <a class="" href="/categories/">分类</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/tags/"> <a class="" href="/tags/">标签</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/about/"> <a class="" href="/about/">关于</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-google-ai-account-ban-risks" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Google AI 封号风波，聊聊 Gemini 和 Antigravity 的使用风险
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/2026/12/google-ai-account-ban-risks/" class="article-date">
+	  <time datetime="2026-12-02T03:09:29.000Z" itemprop="datePublished">十二月 2, 2026</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/Google/">Google</a>
+ 
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p><img src="https://picx.zhimg.com/70/v2-4c3771f74cef9a6fb61bc3230a964e07_1440w.image?source=172ae18b&biz_tag=Post" alt="Google AI 封号风波，聊聊 Gemini 和 Antigravity 的使用风险"></p>
+<p>这几天，Google AI 的封号问题在开发者圈引起了不少讨论。</p>
+<p>起因是 11 月 28 日，开发者 Noah（@itsnoahd）在 X 上发了一张自己的 Google 账号被停用的截图。</p>
+<p><img src="https://pica.zhimg.com/80/v2-e7b6bca718db22c398246a8cd6395452_720w.webp" alt="img"></p>
+<p>Google 给出的理由是，该账号可能与其他账号共同违反了 Google 的政策，或者存在由计算机程序、机器人创建或操作的情况。</p>
+<p>因为 Noah 此前使用过 Antigravity，不少开发者开始担心，使用 Google AI 编程会不会影响自己的主账号。</p>
+<p>毕竟很多人的 Google 账号用了十几年，里面除了 Gemini 的会员订阅，还有 Gmail 邮件、Google Drive 文件、照片，以及各种第三方网站的登录授权。</p>
+<p>不过，这件事很快就有了后续。</p>
+<p>11 月 29 日，Noah 的 Google 账号恢复了正常。</p>
+<p><img src="https://picx.zhimg.com/80/v2-c068126d2fbf9ca26b50e829ed67e5d5_720w.webp" alt="img"></p>
+<p>根据后续披露的信息，这次封号与账号长期不活跃、领取赠送试用触发的欺诈检测有关，并非直接由使用 Antigravity 导致。</p>
+<p><img src="https://pic4.zhimg.com/80/v2-056c6d9ddb543d08f09ea82067cd2825_720w.webp" alt="img"></p>
+<p>虽然这次属于账号风控问题，但在 Google 官方开发者论坛和 GitHub 上，确实有不少用户反馈过 Antigravity 和 Gemini CLI 被封禁的情况。</p>
+<p>其中比较常见的，就是通过 OpenClaw 等第三方工具调用 Google AI 的会员额度。</p>
+<h2 id="一、为什么用-OpenClaw-会被-Google-封号？"><a href="#一、为什么用-OpenClaw-会被-Google-封号？" class="headerlink" title="一、为什么用 OpenClaw 会被 Google 封号？"></a>一、为什么用 OpenClaw 会被 Google 封号？</h2><p>这里需要先了解 Google AI 会员和 Gemini API 的区别。</p>
+<p>我们平时开通 Google AI Pro 或 Ultra，获得的是 Gemini、Antigravity 等产品的订阅权益。</p>
+<p>Gemini API 则有独立的计费体系，开发者可以通过 API Key，在第三方软件或者自己开发的应用中调用模型。</p>
+<p>但由于 Ultra 提供的编程额度比较多，社区里出现了不少第三方 OAuth 接入方案。</p>
+<p>简单来说，就是通过 Google 账号登录 OpenClaw、OpenCode 等工具，直接使用 Antigravity 的会员额度，省去单独购买 API 的费用。</p>
+<p>Google 对这种接入方式有明确的限制。</p>
+<p><img src="https://picx.zhimg.com/80/v2-e0233710ae1aa071cdce17cdb9061cb5_720w.webp" alt="img"></p>
+<p>在 Antigravity 附加服务条款第 6 条中，Google 对第三方工具使用 Antigravity 授权凭证的行为作出了限制。</p>
+<p>今年 2 月，就有 Google AI Ultra 用户在官方开发者论坛反馈，自己通过 OpenClaw 接入 OAuth 后，账号的 Antigravity 使用权限遭到了封禁。</p>
+<p><img src="https://picx.zhimg.com/80/v2-9aa6915683231922b853ab415c34aa05_720w.webp" alt="img"></p>
+<p>官方论坛原帖</p>
+<p>OpenClaw 的 GitHub 仓库里也有类似的反馈，一些用户遇到了 Gemini 服务因违反服务条款而被停用的提示。</p>
+<p>除了第三方 OAuth 接入，还有几种操作需要注意：</p>
+<ul>
+<li>使用多个 Pro、Ultra 账号组成额度池，自动切换账号。</li>
+<li>将个人会员额度转换成 API，提供给其他用户使用。</li>
+<li>修改官方客户端或伪造请求，绕过产品的使用限制。</li>
+<li>通过 API 中转服务共享或转售个人订阅额度。</li>
+</ul>
+<p>如果只是正常使用 OpenClaw，并通过官方 Gemini API Key 接入模型，则属于另一种使用方式。</p>
+<h2 id="二、Google-在-12-月-1-日修改了服务条款"><a href="#二、Google-在-12-月-1-日修改了服务条款" class="headerlink" title="二、Google 在 12 月 1 日修改了服务条款"></a>二、Google 在 12 月 1 日修改了服务条款</h2><p>这次事件之后，Google 更新了 Antigravity 的服务条款和官方 FAQ。</p>
+<p><img src="https://picx.zhimg.com/80/v2-36bb0f8d4499e9468d387bc754d9b11d_720w.webp" alt="img"></p>
+<p>我比较关注其中的两个变化。</p>
+<p>第一个变化是，Google 放宽了第三方编程工具调用 Antigravity 的限制。</p>
+<p>之前社区里有不少争议，比如第三方 Agent 能不能直接调用 Antigravity CLI 的无头模式，能不能通过 ACP 协议接入，又或者能不能将 Antigravity 作为一个子 Agent 使用。</p>
+<p>按照 12 月 1 日更新后的政策，<strong>只要使用未经修改的官方运行环境，并遵守相关使用限制，这些操作都得到了支持。</strong></p>
+<p>对于喜欢折腾多 Agent 工作流的开发者来说，这次更新还是挺有意义的。</p>
+<p>第二个变化，也是我认为更重要的一点：<strong>Google 明确了 Antigravity 的违规处罚范围。</strong></p>
+<p>违反 Antigravity 使用条款，可能导致 Antigravity 的使用权限被暂停，但相关处罚不会影响其他 Google 账号服务。</p>
+<p>也就是说，单纯违反 Antigravity 的服务条款，不应导致你的 Gmail、Google Drive 等服务被连带停用。</p>
+<p>当然，如果 Google 账号本身还存在其他违反通用服务条款的行为，Google 仍然可以对账号进行独立处罚。</p>
+<p>我把目前的使用规则整理成了一张表，大家可以对照一下自己的配置。</p>
+<table>
+<thead>
+<tr>
+<th>使用方式</th>
+<th>是否允许</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Antigravity 官方客户端</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>Antigravity 官方 CLI</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>通过官方 ACP 协议接入</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>使用 agy -p 无头模式</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>将官方 Antigravity 作为子 Agent</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>使用 MCP、Skills、Hooks、Plugins</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>第三方工具通过 Gemini API Key 接入</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>第三方工具直接复用 Antigravity OAuth 凭证</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>将会员额度转换为模型 API 中转服务</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>多账号额度池及自动切号</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>共享、转售个人订阅额度</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>修改或绕过官方运行环境</td>
+<td>禁止</td>
+</tr>
+</tbody></table>
+<p>官方服务条款：<a target="_blank" rel="noopener" href="https://antigravity.google/terms">https://antigravity.google/terms</a></p>
+<p>官方 FAQ：<a target="_blank" rel="noopener" href="https://antigravity.google/docs/faq">https://antigravity.google/docs/faq</a></p>
+<h2 id="三、其实-Pro-和-Ultra-会员本身就有-API-赠金"><a href="#三、其实-Pro-和-Ultra-会员本身就有-API-赠金" class="headerlink" title="三、其实 Pro 和 Ultra 会员本身就有 API 赠金"></a>三、其实 Pro 和 Ultra 会员本身就有 API 赠金</h2><p>之前写 Google AI 会员权益介绍的时候，我就提到过这个功能。</p>
+<p><img src="https://pic4.zhimg.com/80/v2-dd54fc187b3cd3ee0d73fd21d8fea687_720w.webp" alt="img"></p>
+<p>很多人开通 Google AI Pro 或 Ultra 之后，只用了 Gemini 和 Antigravity，却没有领取每个月的 API 赠金。</p>
+<p>目前不同档位的会员，对应的月度赠金如下：</p>
+<table>
+<thead>
+<tr>
+<th>会员类型</th>
+<th>每月赠金</th>
+<th>12 个月合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google AI Pro</td>
+<td>$10</td>
+<td>$120</td>
+</tr>
+<tr>
+<td>Google AI Ultra 5x</td>
+<td>$40</td>
+<td>$480</td>
+</tr>
+<tr>
+<td>Google AI Ultra 20x</td>
+<td>$100</td>
+<td>$1,200</td>
+</tr>
+</tbody></table>
+<p>如果你只是想在 OpenClaw、OpenCode 或自己开发的应用中使用 Gemini，可以先看看这部分额度是否够用。</p>
+<p>打开 Google AI Studio：<code>https://aistudio.google.com/</code></p>
+<p>登录已经开通会员的 Google 账号，领取符合条件的赠金，创建 API Key，然后将它配置到自己使用的第三方工具中即可。</p>
+<p>这部分赠金和 Antigravity 的会员使用额度是独立计算的，也不会消耗你在 Antigravity 中的订阅额度。</p>
+<p>不过需要注意，赠金用完后继续调用付费 API，可能会产生额外费用。建议提前配置预算提醒，留意实际用量。</p>
+<h2 id="四、普通-Gemini-用户需要担心封号吗？"><a href="#四、普通-Gemini-用户需要担心封号吗？" class="headerlink" title="四、普通 Gemini 用户需要担心封号吗？"></a>四、普通 Gemini 用户需要担心封号吗？</h2><p>最近 Gemini 的编程能力受到了不少关注，开通 Google AI Pro 和 Ultra、开始使用 Antigravity 的用户也越来越多。</p>
+<p>如果你平时只是使用 Gemini 网页版、手机 App，或者通过 Antigravity 官方客户端写代码，暂时没有必要因为这些封号案例而停止使用。</p>
+<p>如果你正在使用第三方 Agent，可以花几分钟检查一下自己的配置：</p>
+<ul>
+<li>有没有通过第三方 OAuth 代理调用会员额度？</li>
+<li>有没有配置多个账号自动轮询？</li>
+<li>有没有把个人订阅额度作为 API 提供给其他人？</li>
+<li>有没有修改过官方客户端的运行环境？</li>
+</ul>
+<p>另外，如果你的主 Google 账号绑定了大量重要数据，也建议定期通过 Google Takeout 备份邮件和文件，并检查账号恢复方式。</p>
+<p>Google Takeout：<code>https://takeout.google.com/</code></p>
+<p>Google 账号授权管理：<code>https://myaccount.google.com/connections</code></p>
+<p><strong>参考资料：</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://antigravity.google/terms">Google Antigravity 服务条款</a></li>
+<li><a target="_blank" rel="noopener" href="https://antigravity.google/docs/faq">Google Antigravity 官方 FAQ</a></li>
+<li><a target="_blank" rel="noopener" href="https://discuss.ai.google.dev/">Google AI Developers Forum</a></li>
+<li><a target="_blank" rel="noopener" href="https://one.google.com/about/google-ai-plans/">Google AI 会员权益</a></li>
+<li><a target="_blank" rel="noopener" href="https://developers.google.com/profile/help/benefits">Google Developer Program 权益说明</a></li>
+</ul>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/Google/">Google</a>
+
+      
+  <span class="ico-tags"></span>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Antigravity/" rel="tag">Antigravity</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Gemini/" rel="tag">Gemini</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Google-AI/" rel="tag">Google AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Google-%E5%B0%81%E5%8F%B7/" rel="tag">Google 封号</a></li></ul>
+
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/11/antigravity-beginner-guide/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Google Antigravity 2.0 零基础入门教程：从安装到独立开发项目</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8-OpenClaw-%E4%BC%9A%E8%A2%AB-Google-%E5%B0%81%E5%8F%B7%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">一、为什么用 OpenClaw 会被 Google 封号？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81Google-%E5%9C%A8-12-%E6%9C%88-1-%E6%97%A5%E4%BF%AE%E6%94%B9%E4%BA%86%E6%9C%8D%E5%8A%A1%E6%9D%A1%E6%AC%BE"><span class="nav-number">2.</span> <span class="nav-text">二、Google 在 12 月 1 日修改了服务条款</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%B6%E5%AE%9E-Pro-%E5%92%8C-Ultra-%E4%BC%9A%E5%91%98%E6%9C%AC%E8%BA%AB%E5%B0%B1%E6%9C%89-API-%E8%B5%A0%E9%87%91"><span class="nav-number">3.</span> <span class="nav-text">三、其实 Pro 和 Ultra 会员本身就有 API 赠金</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%99%AE%E9%80%9A-Gemini-%E7%94%A8%E6%88%B7%E9%9C%80%E8%A6%81%E6%8B%85%E5%BF%83%E5%B0%81%E5%8F%B7%E5%90%97%EF%BC%9F"><span class="nav-number">4.</span> <span class="nav-text">四、普通 Gemini 用户需要担心封号吗？</span></a></li></ol>
+    
+    </div>
+  </aside>
+
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives/" class="mobile-nav-link">Archives</a>
+  
+    <a href="/categories/" class="mobile-nav-link">Categories</a>
+  
+    <a href="/tags/" class="mobile-nav-link">Tags</a>
+  
+    <a href="/about/" class="mobile-nav-link">About</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2026 ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI All Rights Reserved.
+        
+            <span id="busuanzi_container_site_uv">
+              本站访客数<span id="busuanzi_value_site_uv"></span>人次  
+              本站总访问量<span id="busuanzi_value_site_pv"></span>次
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+<script src="/js/bootstrap.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="https://s95.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+  </div>
+
+
+
+	<script async src="//dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js">
+	</script>
+
+
+
+	<script type="text/javascript">
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?05f73ede0440dbfdffc6c599c938373e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

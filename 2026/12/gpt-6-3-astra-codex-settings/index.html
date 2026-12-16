@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <title>GPT-6.3 Astra 上手 Codex后，6 个必改配置 | CNMAI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://clawdo.com/2026/12/gpt-6-3-astra-codex-settings/">
+  
+  <meta name="keywords" content="ChatGPT 实用方法GPT-6.3 AstraCodex 使用教程" />
+  
+  
+  
+  
+  <meta name="description" content="GPT-6.3 Astra 升级后，Codex 如何设置更好用？本文介绍推理强度选择、Steer 消息引导、AGENTS.md 精简、原生音视频验收、87.2 万上下文窗口及持续模式的开启方法，帮助你提高开发效率，减少不必要的额度消耗。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT-6.3 Astra 上手 Codex后，6 个必改配置">
+<meta property="og:url" content="https://clawdo.com/2026/12/gpt-6-3-astra-codex-settings/">
+<meta property="og:site_name" content="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI">
+<meta property="og:description" content="GPT-6.3 Astra 升级后，Codex 如何设置更好用？本文介绍推理强度选择、Steer 消息引导、AGENTS.md 精简、原生音视频验收、87.2 万上下文窗口及持续模式的开启方法，帮助你提高开发效率，减少不必要的额度消耗。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picx.zhimg.com/70/v2-95174723b6ff9472a695bb1deaff209e_1440w.image?source=172ae18b&biz_tag=Post">
+<meta property="og:image" content="https://pic4.zhimg.com/v2-8d532d5470c2a3d65e814190ab4e51df_1440w.jpg">
+<meta property="og:image" content="https://pic3.zhimg.com/v2-621db6791e6bda2eb6125b45aab70fe2_1440w.jpg">
+<meta property="og:image" content="https://picx.zhimg.com/v2-d4f11f3b672459b49ff73bbc476e0411_1440w.jpg">
+<meta property="og:image" content="https://pic3.zhimg.com/v2-6a597f7932db15f44b7047eb04cf61a6_1440w.jpg">
+<meta property="og:image" content="https://pica.zhimg.com/v2-e7a8f3a0a310c07b63b122126a415ebc_1440w.jpg">
+<meta property="og:image" content="https://pic1.zhimg.com/v2-e8a8432acbab48fd8f54cc9e587367bc_1440w.jpg">
+<meta property="og:image" content="https://pic1.zhimg.com/v2-72271f383963051b479bff08571e42f4_1440w.jpg">
+<meta property="article:published_time" content="2026-12-16T01:33:47.000Z">
+<meta property="article:modified_time" content="2026-12-16T01:40:23.556Z">
+<meta property="article:author" content="dadaming">
+<meta property="article:tag" content="ChatGPT 实用方法">
+<meta property="article:tag" content="Codex 使用教程">
+<meta property="article:tag" content="GPT-6.3 Astra">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://picx.zhimg.com/70/v2-95174723b6ff9472a695bb1deaff209e_1440w.image?source=172ae18b&biz_tag=Post">
+  
+    <link rel="alternate" href="/atom.xml" title="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI" type="application/atom+xml">
+  
+  <link rel="icon" href="/favicon.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+
+  
+<script src="/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.css" >
+  <link rel="stylesheet" href="/css/fashion.css" >
+  <link rel="stylesheet" href="/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+  <body>
+
+
+  
+
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/" title="ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI" rel="home"> ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI </a>
+            
+          </h1>
+          
+          
+            <div class="site-description">分享 ChatGPT、Claude、Grok、Gemini、Codex 和 OpenClaw 等 AI 工具的注册、订阅升级、功能使用、效率技巧与常见问题解决教程。</div>
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/archives/"> <a class="" href="/archives/">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/categories/"> <a class="" href="/categories/">分类</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/tags/"> <a class="" href="/tags/">标签</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/about/"> <a class="" href="/about/">关于</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-gpt-6-3-astra-codex-settings" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      GPT-6.3 Astra 上手 Codex后，6 个必改配置
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/2026/12/gpt-6-3-astra-codex-settings/" class="article-date">
+	  <time datetime="2026-12-16T01:33:47.000Z" itemprop="datePublished">十二月 16, 2026</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/ChatGPT/">ChatGPT</a>
+ 
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p><img src="https://picx.zhimg.com/70/v2-95174723b6ff9472a695bb1deaff209e_1440w.image?source=172ae18b&biz_tag=Post" alt="GPT-6.3 Astra 上手 Codex后，6 个必改配置"></p>
+<p><strong>省流版</strong></p>
+<ul>
+<li><strong>推理强度</strong>：日常用 Medium，解决不了再上调。</li>
+<li><strong>后续消息</strong>：改为 Steer，任务执行中可直接补充指令。</li>
+<li><strong>AGENTS.md</strong>：删掉”资深工程师””高质量代码”这类通用要求，只保留项目特有的约定。</li>
+<li><strong>视频验收</strong>：让 Codex 用原生音视频理解检查渲染结果，按时间戳列出问题。</li>
+<li><strong>上下文窗口</strong>：默认 27.2 万，处理大型仓库或长任务时再调到 87.2 万。</li>
+<li><strong>持续模式</strong>：只用于有明确验收标准的长任务，额度消耗较大。</li>
+</ul>
+<p>升级 GPT-6.3 Astra 后，不少人的第一反应是把推理强度调到最高。但在 Codex 中，影响效果的因素不止推理强度，上下文窗口大小、项目指令的写法、任务执行中如何补充需求，也会影响最终结果。</p>
+<p>下面整理 6 项值得调整的设置和使用习惯，部分功能按需开启即可。</p>
+<h2 id="01-日常推理强度优先选-Medium"><a href="#01-日常推理强度优先选-Medium" class="headerlink" title="01 日常推理强度优先选 Medium"></a>01 日常推理强度优先选 Medium</h2><p>建议从 Medium 开始。根据 OpenAI 公布的评测数据，GPT-6.3 Astra 在 Medium 档位下的编程能力已经不错，成本也更低。</p>
+<p><img src="https://pic4.zhimg.com/v2-8d532d5470c2a3d65e814190ab4e51df_1440w.jpg" alt="img"></p>
+<p>官方推理强度与成本对比</p>
+<p>可以按任务难度选择档位：</p>
+<table>
+<thead>
+<tr>
+<th>推理档位</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low</td>
+<td>修改文案、调整样式、简单代码修改</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>日常开发、功能实现、常规 Bug 修复</td>
+</tr>
+<tr>
+<td>High</td>
+<td>复杂问题排查、跨模块修改</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>高难度算法、复杂架构设计</td>
+</tr>
+</tbody></table>
+<p>Plus 用户，或经常触发 5 小时额度限制的用户，建议把 Medium 设为默认档位，遇到解决不了的问题再上调。</p>
+<p>免费账号暂不支持 GPT-6.3 Astra，需要 Plus &#x2F; Pro 订阅。国内支付遇到问题，可参考这篇教程：</p>
+<p><a href="https://clawdo.com/2026/11/chatgpt-plus-pro-china-upgrade-guide/">《2026 ChatGPT Plus &#x2F; Pro 国内充值教程：解决支付失败，微信支付宝自助升级指南》</a></p>
+<h2 id="02-将后续消息改为-Steer"><a href="#02-将后续消息改为-Steer" class="headerlink" title="02 将后续消息改为 Steer"></a>02 将后续消息改为 Steer</h2><p>进入 <code>设置 → 常规 → 后续消息</code>，有两个选项：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Queue（排队）</td>
+<td>等当前任务结束后再处理新消息</td>
+</tr>
+<tr>
+<td>Steer（引导）</td>
+<td>在当前任务执行过程中补充指令</td>
+</tr>
+</tbody></table>
+<p><img src="https://pic3.zhimg.com/v2-621db6791e6bda2eb6125b45aab70fe2_1440w.jpg" alt="img"></p>
+<p>后续消息设置位置</p>
+<p>例如，你让 Codex 重新设计网站首页，执行到一半发现它要连导航栏一起改掉，这时补充一句：</p>
+<blockquote>
+<p>保留现有导航栏和 Logo，只调整首页内容区域。</p>
+</blockquote>
+<p>使用 Queue 时，Codex 会先完成当前任务再处理这条消息，已经写好的代码可能要返工。使用 Steer 时，Codex 在执行过程中就能收到新要求，并调整后续工作。</p>
+<p>GPT-6.3 Astra 也优化了任务执行中接收补充指令的能力，经常边开发边调整需求的用户会更受益。</p>
+<h2 id="03-精简-AGENTS-md"><a href="#03-精简-AGENTS-md" class="headerlink" title="03 精简 AGENTS.md"></a>03 精简 AGENTS.md</h2><p>如果 AGENTS.md 已有几百行，建议趁这次升级重新检查。</p>
+<p>过去为了改善模型表现，很多人会不断追加规则，例如：</p>
+<ul>
+<li>你是一名资深全栈工程师。</li>
+<li>请始终编写高质量、可维护的代码。</li>
+<li>页面需要美观、简洁、现代化。</li>
+<li>回答之前请充分思考。</li>
+</ul>
+<p>这类宽泛的要求提供的有效信息很少。OpenAI 在 Astra 的提示词指南中也建议，先删减现有提示词里关于格式、代码风格和前端设计的通用要求，再观察模型表现。</p>
+<p><img src="https://picx.zhimg.com/v2-d4f11f3b672459b49ff73bbc476e0411_1440w.jpg" alt="img"></p>
+<p>官方提示词指南</p>
+<p>AGENTS.md 更适合记录项目特有的约定，例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">## 技术栈</span><br><span class="line">- Vue 3 + TypeScript + Vite</span><br><span class="line">- 使用 pnpm 管理依赖</span><br><span class="line"></span><br><span class="line">## 开发规范</span><br><span class="line">- 优先复用现有组件</span><br><span class="line">- 未经确认不得修改数据库结构</span><br><span class="line">- 保持现有 API 返回格式</span><br><span class="line"></span><br><span class="line">## 验收要求</span><br><span class="line">- 修改完成后运行 pnpm build</span><br><span class="line">- 涉及页面调整时检查桌面端和移动端</span><br></pre></td></tr></table></figure>
+
+<p>不确定哪些内容可以删时，可以把下面这段提示词发给 Codex：</p>
+<blockquote>
+<p>请审查当前项目的 AGENTS.md，找出重复、过时、互相冲突以及缺乏实际约束作用的指令。保留项目特有的技术要求、业务规则和验收标准，逐条说明修改理由，先给出精简方案，暂时不要修改文件。</p>
+</blockquote>
+<h2 id="04-用原生音视频理解让-Codex-自行验收"><a href="#04-用原生音视频理解让-Codex-自行验收" class="headerlink" title="04 用原生音视频理解让 Codex 自行验收"></a>04 用原生音视频理解让 Codex 自行验收</h2><p>GPT-6.3 Astra 新增了原生音视频理解能力，可以结合连续画面和声音分析视频内容。开发小游戏、制作动画或用 Remotion 生成视频时，这项能力很实用。</p>
+<p>以前 Codex 做完视频，需要自己播放一遍，找出问题，再告诉它改哪里。现在可以让 Codex 直接参与验收。</p>
+<p><img src="https://pic3.zhimg.com/v2-6a597f7932db15f44b7047eb04cf61a6_1440w.jpg" alt="img"></p>
+<p>Codex 分析视频的实际案例</p>
+<p>下面这段提示词可以直接使用，也可以写进对应项目的 AGENTS.md：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">每次完成视频渲染后：</span><br><span class="line"></span><br><span class="line">1. 从头到尾检查生成的视频及音频。</span><br><span class="line">2. 检查动作是否流畅，画面是否存在异常。</span><br><span class="line">3. 检查字幕、音效与画面是否同步。</span><br><span class="line">4. 按时间戳列出发现的问题。</span><br><span class="line">5. 修复问题后重新渲染并再次检查。</span><br></pre></td></tr></table></figure>
+
+<p>例如视频第 5 秒字幕遮挡、第 12 秒音效提前，Codex 可以按时间点定位问题，修改代码后重新渲染。</p>
+<h2 id="05-按需将上下文窗口从-27-2-万调至-87-2-万"><a href="#05-按需将上下文窗口从-27-2-万调至-87-2-万" class="headerlink" title="05 按需将上下文窗口从 27.2 万调至 87.2 万"></a>05 按需将上下文窗口从 27.2 万调至 87.2 万</h2><p>Codex 为 GPT-6.3 Astra 默认配置的上下文窗口是 27.2 万 Token，最高可调至 87.2 万 Token。</p>
+<p>例如你在开发一个商城，前面已经和 Codex 讨论过数据库结构、支付逻辑和订单状态。对话变长后，Codex 需要压缩之前的内容，部分早期约定可能在压缩中丢失。调大上下文窗口可以减少自动压缩的次数。</p>
+<p><strong>修改方法：</strong></p>
+<p>打开 Codex 设置，搜索 <code>config.toml</code>，点击 <code>Open config.toml</code>，在文件顶部添加：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">model_context_window = 872000</span><br></pre></td></tr></table></figure>
+
+<p>如果已有该配置，直接修改数值。保存后重启 Codex。</p>
+<p><img src="https://pica.zhimg.com/v2-e7a8f3a0a310c07b63b122126a415ebc_1440w.jpg" alt="img"></p>
+<p>打开配置文件</p>
+<p>调大窗口本身不会立即增加额度消耗，但实际处理的上下文越长，消耗的 Token 通常也越多。开发小项目保留默认值即可，经常处理大型代码仓库、跨模块重构或长时间开发任务时再调大。</p>
+<h2 id="06-按需开启持续模式（Persistent-Mode）"><a href="#06-按需开启持续模式（Persistent-Mode）" class="headerlink" title="06 按需开启持续模式（Persistent Mode）"></a>06 按需开启持续模式（Persistent Mode）</h2><p>持续模式适合让 Codex 独立完成耗时较长的任务。</p>
+<p><strong>开启方法：</strong></p>
+<ol>
+<li>打开 Codex 设置，进入 <code>常规</code>。</li>
+<li>找到 <code>持续模式（Persistent）</code> 并打开开关。</li>
+<li>新建对话，点击模型选择器旁的 ∞ 图标。</li>
+</ol>
+<p><img src="https://pic1.zhimg.com/v2-e8a8432acbab48fd8f54cc9e587367bc_1440w.jpg" alt="img"></p>
+<p>持续模式开启位置</p>
+<p>开启后，Codex 会围绕同一目标持续工作，遇到问题时自行尝试其他方案，并通过测试验证结果。例如：</p>
+<blockquote>
+<p>完成整个网站的移动端适配，逐个检查页面布局，修复元素溢出、文字重叠和按钮错位等问题。通过浏览器截图检查修改效果，直到所有页面通过验收。</p>
+</blockquote>
+<p>这类任务有明确的完成标准，Codex 可以自行判断哪些工作还没做完。</p>
+<p>OpenAI 公布的 KernelGen 1P 测试中，在最高推理档位、每道题最多运行 24 小时的条件下，持续模式使得分从 60.8% 提高到 76.5%。</p>
+<p><img src="https://pic1.zhimg.com/v2-72271f383963051b479bff08571e42f4_1440w.jpg" alt="img"></p>
+<p>官方持续模式评测数据</p>
+<p>持续模式消耗额度较多，修改文案、调整样式、修复简单 Bug 用普通模式即可。开启后推理档位会固定，无法再手动选择 Medium。</p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/ChatGPT/">ChatGPT</a>
+
+      
+  <span class="ico-tags"></span>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ChatGPT-%E5%AE%9E%E7%94%A8%E6%96%B9%E6%B3%95/" rel="tag">ChatGPT 实用方法</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Codex-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" rel="tag">Codex 使用教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GPT-6-3-Astra/" rel="tag">GPT-6.3 Astra</a></li></ul>
+
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/gpt-6-3-astra-guide/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">GPT-6.3 Astra 怎么用？入口、持续模式、音视频理解与额度对比</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#01-%E6%97%A5%E5%B8%B8%E6%8E%A8%E7%90%86%E5%BC%BA%E5%BA%A6%E4%BC%98%E5%85%88%E9%80%89-Medium"><span class="nav-number">1.</span> <span class="nav-text">01 日常推理强度优先选 Medium</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#02-%E5%B0%86%E5%90%8E%E7%BB%AD%E6%B6%88%E6%81%AF%E6%94%B9%E4%B8%BA-Steer"><span class="nav-number">2.</span> <span class="nav-text">02 将后续消息改为 Steer</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#03-%E7%B2%BE%E7%AE%80-AGENTS-md"><span class="nav-number">3.</span> <span class="nav-text">03 精简 AGENTS.md</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#04-%E7%94%A8%E5%8E%9F%E7%94%9F%E9%9F%B3%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3%E8%AE%A9-Codex-%E8%87%AA%E8%A1%8C%E9%AA%8C%E6%94%B6"><span class="nav-number">4.</span> <span class="nav-text">04 用原生音视频理解让 Codex 自行验收</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#05-%E6%8C%89%E9%9C%80%E5%B0%86%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E4%BB%8E-27-2-%E4%B8%87%E8%B0%83%E8%87%B3-87-2-%E4%B8%87"><span class="nav-number">5.</span> <span class="nav-text">05 按需将上下文窗口从 27.2 万调至 87.2 万</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#06-%E6%8C%89%E9%9C%80%E5%BC%80%E5%90%AF%E6%8C%81%E7%BB%AD%E6%A8%A1%E5%BC%8F%EF%BC%88Persistent-Mode%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">06 按需开启持续模式（Persistent Mode）</span></a></li></ol>
+    
+    </div>
+  </aside>
+
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives/" class="mobile-nav-link">Archives</a>
+  
+    <a href="/categories/" class="mobile-nav-link">Categories</a>
+  
+    <a href="/tags/" class="mobile-nav-link">Tags</a>
+  
+    <a href="/about/" class="mobile-nav-link">About</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2026 ChatGPT、Claude、Grok 使用与订阅指南｜CNMAI All Rights Reserved.
+        
+            <span id="busuanzi_container_site_uv">
+              本站访客数<span id="busuanzi_value_site_uv"></span>人次  
+              本站总访问量<span id="busuanzi_value_site_pv"></span>次
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+<script src="/js/bootstrap.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="https://s95.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+  </div>
+
+
+
+	<script async src="//dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js">
+	</script>
+
+
+
+	<script type="text/javascript">
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?05f73ede0440dbfdffc6c599c938373e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>
